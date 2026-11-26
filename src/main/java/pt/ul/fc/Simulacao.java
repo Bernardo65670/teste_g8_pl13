@@ -22,7 +22,7 @@ public class Simulacao {
      * Coeficiente de restituição: fração da velocidade que a bola mantém
      * quando ressalta no chão (70% da velocidade).
      */
-    public static final double COEFICIENTE_RESTITUICAO = 0.0;
+    public static final double COEFICIENTE_RESTITUICAO = 0.7;
 
     private final Bola bola;
 
@@ -66,7 +66,7 @@ public class Simulacao {
         }
         if (bola.getY() < RAIO) {
             bola.setPosicao(bola.getX(), RAIO);
-            bola.setVelocidade(bola.getVx(), -bola.getVy());
+            bola.setVelocidade(bola.getVx(), -bola.getVy() * COEFICIENTE_RESTITUICAO);
         } else if (bola.getY() > ALTURA - RAIO) {
             bola.setPosicao(bola.getX(), ALTURA - RAIO);
             bola.setVelocidade(bola.getVx(), -bola.getVy());
